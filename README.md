@@ -2,6 +2,22 @@
 
 English | [中文](README.zh.md)
 
+> **Community fork** — not an official DeepSeek release. This repository adds a native
+> **macOS desktop app** on top of upstream
+> [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
+
+## What's new in this fork: the macOS app
+
+This fork packages the DeepSeek Harness Web GUI as a native macOS application
+([`apps/macos/`](apps/macos/README.md)): an Electron shell that spawns the `dsh web`
+host on a free loopback port and loads the interface in its own window. No terminal, no
+browser tab, and no system Node installation — the app ships the runtime it needs.
+
+- [macOS shell](apps/macos/README.md) — architecture, development workflow, packaging
+- [分享指南](apps/macos/SHARE-GUIDE.zh.md) — how to share the unsigned build with friends
+
+## Upstream project
+
 DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
 
 It uses an architecture where **everything is a plugin**, and is powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://github.com/cordiverse/paper).

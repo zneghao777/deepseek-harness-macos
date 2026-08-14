@@ -2,6 +2,21 @@
 
 [English](README.md) | 中文
 
+> **社区 fork** — 非 DeepSeek 官方版本。本仓库在上游
+> [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
+> 基础上新增了原生 **macOS 桌面应用**。
+
+## 本 fork 新增内容：macOS 桌面应用
+
+本 fork 将 DeepSeek Harness Web GUI 打包为原生 macOS 应用（[`apps/macos/`](apps/macos/README.md)）：
+一个 Electron 壳，在本地回环端口上启动 `dsh web` 宿主进程，并在独立窗口中加载界面。
+无需终端、无需浏览器标签页、无需系统安装 Node —— 应用自带所需运行时。
+
+- [macOS 壳](apps/macos/README.md) —— 架构、开发流程、打包方式
+- [分享指南](apps/macos/SHARE-GUIDE.zh.md) —— 如何把未签名构建分享给朋友
+
+## 上游项目
+
 DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
 
 它采用**一切皆插件**的架构，并由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://github.com/cordiverse/paper)。
