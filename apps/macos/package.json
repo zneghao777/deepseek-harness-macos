@@ -1,0 +1,23 @@
+{
+  "name": "@deepseek-ai/dsh-macos",
+  "version": "0.1.0-rc.5",
+  "private": true,
+  "description": "macOS desktop shell for the DeepSeek Harness Web GUI: an Electron wrapper that spawns the dsh web host and loads the GUI in a native window.",
+  "author": "DeepSeek Harness contributors",
+  "type": "module",
+  "main": "lib/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "stage": "tsx scripts/stage.ts",
+    "pack": "electron-builder --mac",
+    "dist": "pnpm run build && pnpm run stage && pnpm run pack",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}

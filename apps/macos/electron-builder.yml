@@ -1,0 +1,44 @@
+# electron-builder configuration for the DeepSeek Harness macOS shell.
+#
+# The app bundle contains only this shell's compiled main process; the dsh
+# runtime is staged as extraResources by `pnpm run stage` (scripts/stage.ts)
+# and launched with Electron's own Node (ELECTRON_RUN_AS_NODE), so the .app
+# needs no system Node installation.
+
+appId: ai.deepseek.harness
+productName: DeepSeek Harness
+directories:
+  buildResources: build
+  output: dist
+
+# Only the compiled Electron main process lives inside the asar; the staged
+# closure is a sibling extraResources directory, keeping native modules on
+# the real filesystem (asar cannot dlopen them).
+files:
+  - lib/**/*
+  - package.json
+
+extraResources:
+  - from: staging
+    to: dsh
+    filter:
+      - "**/*"
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  category: public.app-category.developer-tools
+  # Local unsigned builds. Publish builds: remove this and sign + notarize
+  # with a Developer ID identity (see README.md).
+  identity: null
+
+# The shell has no native dependencies of its own, and the staged closure is
+# outside `files`, so there is nothing to rebuild for the Electron ABI.
+npmRebuild: false
+
+# Keep the bundle small: only the locales the UI ships.
+electronLanguages:
+  - en
+  - zh_CN
